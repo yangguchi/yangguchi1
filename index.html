@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>养股池 - 智能选股 · 稳健投资</title>
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #F9F9F9;
+  color: #0A1628;
+  overflow-x: hidden;
+}
+/* ===== Responsive Scaling ===== */
+.site-wrapper {
+  width: 1440px;
+  transform-origin: top left;
+  background: #F9F9F9;
+}
+/* ===== Header ===== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 1440px;
+  height: 64px;
+  padding: 0 48px;
+  background: #FFFFFF;
+}
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #014DB2;
+  flex-shrink: 0;
+}
+.logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0A1628;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.nav a {
+  font-size: 15px;
+  color: #6B7280;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav a.active { color: #014DB2; font-weight: 500; }
+.nav a:hover { color: #014DB2; }
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.header-date {
+  font-size: 14px;
+  color: #6B7280;
+}
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #014DB2;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;
+}
+.header-divider {
+  width: 1440px;
+  height: 1px;
+  background: #EAEAEA;
+}
+/* ===== Risk Banner ===== */
+.risk-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 1440px;
+  padding: 12px 48px;
+  background: #FFF7ED;
+}
+.risk-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.risk-text {
+  font-size: 13px;
+  color: #92400E;
+  line-height: 1.4;
+}
+/* ===== About Section ===== */
+.about-section {
+  width: 1440px;
+  padding: 32px 48px;
+}
+.about-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0A1628;
+  margin-bottom: 20px;
+}
+.about-desc {
+  font-size: 14px;
+  color: #6B7280;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.feature-row {
+  display: flex;
+  gap: 16px;
+}
+.feature-card {
+  flex: 1;
+  padding: 24px;
+  background: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.feature-icon {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 12px;
+}
+.feature-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #0A1628;
+  margin-bottom: 12px;
+}
+.feature-desc {
+  font-size: 13px;
+  color: #6B7280;
+  line-height: 1.5;
+}
+/* ===== Pool Section ===== */
+.pool-section {
+  width: 1440px;
+  padding: 0 48px 32px;
+}
+.pool-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.pool-title-wrap { display: flex; flex-direction: column; gap: 4px; }
+.pool-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0A1628;
+}
+.pool-subtitle {
+  font-size: 13px;
+  color: #6B7280;
+}
+.date-navigator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid #EAEAEA;
+  background: #F9FAFB;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-btn:hover { background: #EBF5FF; border-color: #014DB2; }
+.date-display {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #EAEAEA;
+  background: #F9FAFB;
+}
+.date-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #0A1628;
+}
+.today-btn {
+  display: flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: #014DB2;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.today-btn:hover { background: #013D8E; }
+/* ===== Tab Bar ===== */
+.tab-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.tab {
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: 1px solid #EAEAEA;
+  background: #FFFFFF;
+  color: #6B7280;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab.active {
+  background: #014DB2;
+  border-color: #014DB2;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+.tab:hover:not(.active) { background: #F9FAFB; }
+/* ===== Table Card ===== */
+.table-card {
+  border-radius: 8px;
+  background: #EAEAEA;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.table-header {
+  display: flex;
+  height: 48px;
+  background: #F9FAFB;
+}
+.table-header-cell {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6B7280;
+  border-bottom: 1px solid #EAEAEA;
+}
+.table-header-cell.right { justify-content: flex-end; }
+.table-header-cell.center { justify-content: center; }
+.table-row {
+  display: flex;
+  height: 56px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #EAEAEA;
+  transition: background 0.15s;
+}
+.table-row:hover { background: #F9FAFB; }
+.table-row:last-child { border-bottom: none; }
+.table-cell {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+}
+.table-cell.right { justify-content: flex-end; }
+.table-cell.center { justify-content: center; }
+.cell-name { font-size: 14px; font-weight: 500; color: #0A1628; }
+.cell-code { font-size: 13px; font-family: 'JetBrains Mono', 'Courier New', monospace; color: #6B7280; }
+.cell-time { font-size: 13px; color: #6B7280; }
+.cell-price { font-size: 14px; font-family: 'JetBrains Mono', 'Courier New', monospace; color: #0A1628; }
+.cell-gain { font-size: 14px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-weight: 500; }
+.gain-up   { color: #EF4444; }
+.gain-down { color: #10B981; }
+.rank-num { font-size: 16px; font-weight: 700; text-align: center; width: 80px; }
+.rank-gold   { color: #F59E0B; }
+.rank-silver { color: #9CA3AF; }
+.rank-bronze { color: #B45309; }
+.rank-normal { color: #6B7280; font-weight: 500; }
+.mode-tag { font-size: 13px; font-weight: 400; }
+.mode-dixi   { color: #014DB2; }
+.mode-zhuizhang { color: #B45309; }
+/* ===== Ranking Section ===== */
+.ranking-section {
+  width: 1440px;
+  padding: 0 48px 32px;
+}
+.rank-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.rank-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0A1628;
+}
+.period-bar {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #F3F4F6;
+}
+.period-btn {
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  color: #6B7280;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.period-btn.active {
+  background: #014DB2;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+.period-btn:hover:not(.active) { background: #E5E7EB; }
+/* ===== Footer ===== */
+.footer {
+  width: 1440px;
+  padding: 40px 48px;
+  background: #0A1628;
+}
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.footer-brand { display: flex; flex-direction: column; gap: 6px; }
+.footer-logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.footer-tagline {
+  font-size: 13px;
+  color: #94A3B8;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.footer-links a {
+  font-size: 13px;
+  color: #94A3B8;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: #FFFFFF; }
+.footer-divider {
+  width: 100%;
+  height: 1px;
+  background: #1E2935;
+  margin-bottom: 24px;
+}
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-copyright {
+  font-size: 12px;
+  color: #64748B;
+}
+.footer-risk {
+  font-size: 12px;
+  font-weight: 500;
+  color: #F59E0B;
+}
+</style>
+</head>
+<body>
+<div class="site-wrapper" id="siteWrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M3 17L9 11L13 15L21 7" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15 7H21V13" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">养股池</span>
+    </div>
+    <div class="nav">
+      <a href="#" class="active">首页</a>
+      <a href="#pool">股票池</a>
+      <a href="#ranking">排行榜</a>
+      <a href="#about">关于</a>
+    </div>
+    <div class="header-right">
+      <span class="header-date" id="headerDate">2026-06-27 周六</span>
+      <div class="avatar">U</div>
+    </div>
+  </div>
+  <div class="header-divider"></div>
+
+  <!-- Risk Warning Banner -->
+  <div class="risk-banner">
+    <svg class="risk-icon" viewBox="0 0 24 24" fill="none">
+      <path d="M12 9V13M12 17H12.01M10.29 3.86L1.82 18A2 2 0 003.54 21H20.46A2 2 0 0022.18 18L13.71 3.86A2 2 0 0010.29 3.86Z" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="risk-text">投资有风险，入市需谨慎。本网站提供的股票池为个人选股模式研究，仅供个人使用，非荐股，不构成投资建议，请务必审慎决定。</span>
+  </div>
+
+  <!-- About Section -->
+  <div class="about-section" id="about">
+    <div class="about-title">关于养股池</div>
+    <div class="about-desc">养股池基于多年A股实战经验，精心设计了多款选股模型，覆盖低吸与追涨两大策略方向。每个模型都经过历史数据回测验证，帮助您在不同市场环境下发现潜在机会。</div>
+    <div class="feature-row">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="4" y="16" width="5.33" height="12" rx="1" fill="#014DB2"/>
+            <rect x="13.33" y="9.33" width="5.33" height="18.67" rx="1" fill="#014DB2"/>
+            <rect x="22.67" y="4" width="5.33" height="24" rx="1" fill="#014DB2"/>
+          </svg>
+        </div>
+        <div class="feature-title">多模型覆盖</div>
+        <div class="feature-desc">两种低吸模式与三种追涨模式，适配不同风险偏好与市场环境</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M28 16C28 22.63 22.63 28 16 28C9.37 28 4 22.63 4 16C4 9.37 9.37 4 16 4" stroke="#014DB2" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M28 4V10.67H21.33" stroke="#014DB2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="feature-title">每日自动更新</div>
+        <div class="feature-desc">股票池每日自动刷新，确保数据时效性，及时捕捉市场机会</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M4 22.67L12 14.67L17.33 20L28 9.33" stroke="#014DB2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 9.33H28V17.33" stroke="#014DB2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="feature-title">模式选股优势</div>
+        <div class="feature-desc">系统化筛选替代人工选股，纪律性强，避免情绪干扰，提升决策效率</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pool Section -->
+  <div class="pool-section" id="pool">
+    <div class="pool-title-row">
+      <div class="pool-title-wrap">
+        <div class="pool-title">股票池</div>
+        <div class="pool-subtitle">选择选股模式查看对应股票池数据</div>
+      </div>
+      <div class="date-navigator">
+        <button class="nav-btn" onclick="changeDate(-1)" title="前一天">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18L9 12L15 6" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="date-display">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="18" rx="2" stroke="#014DB2" stroke-width="2"/>
+            <line x1="3" y1="10" x2="21" y2="10" stroke="#014DB2" stroke-width="2"/>
+            <line x1="8" y1="2" x2="8" y2="6" stroke="#014DB2" stroke-width="2" stroke-linecap="round"/>
+            <line x1="16" y1="2" x2="16" y2="6" stroke="#014DB2" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="date-text" id="poolDate">2026-06-27</span>
+        </div>
+        <button class="nav-btn" onclick="changeDate(1)" title="后一天">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M9 18L15 12L9 6" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="today-btn" onclick="goToday()">今天</button>
+      </div>
+    </div>
+    <div class="tab-bar" id="tabBar">
+      <div class="tab active" data-mode="1" onclick="switchTab(this)">低吸模式一</div>
+      <div class="tab" data-mode="2" onclick="switchTab(this)">低吸模式二</div>
+      <div class="tab" data-mode="3" onclick="switchTab(this)">追涨模式一</div>
+      <div class="tab" data-mode="4" onclick="switchTab(this)">追涨模式二</div>
+      <div class="tab" data-mode="5" onclick="switchTab(this)">追涨模式三</div>
+    </div>
+    <div class="table-card">
+      <div class="table-header">
+        <div class="table-header-cell" style="width:200px">股票名称</div>
+        <div class="table-header-cell" style="width:140px">股票代码</div>
+        <div class="table-header-cell" style="width:180px">进入时间</div>
+        <div class="table-header-cell right" style="width:140px">进入价格</div>
+        <div class="table-header-cell right" style="width:140px">现价</div>
+        <div class="table-header-cell right" style="flex:1">进入后最高涨幅</div>
+      </div>
+      <div id="poolTableBody">
+        <!-- JS populated -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Ranking Section -->
+  <div class="ranking-section" id="ranking">
+    <div class="rank-title-row">
+      <div class="rank-title">个股排行</div>
+      <div class="period-bar">
+        <button class="period-btn active" data-period="week" onclick="switchPeriod(this)">本周</button>
+        <button class="period-btn" data-period="month" onclick="switchPeriod(this)">本月</button>
+        <button class="period-btn" data-period="quarter" onclick="switchPeriod(this)">本季</button>
+      </div>
+    </div>
+    <div class="table-card">
+      <div class="table-header">
+        <div class="table-header-cell center" style="width:80px">排名</div>
+        <div class="table-header-cell" style="width:200px">股票名称</div>
+        <div class="table-header-cell" style="width:140px">股票代码</div>
+        <div class="table-header-cell right" style="width:160px">累计涨幅</div>
+        <div class="table-header-cell" style="width:140px">选股模式</div>
+        <div class="table-header-cell" style="flex:1">进入时间</div>
+      </div>
+      <div id="rankTableBody">
+        <!-- JS populated -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">养股池</div>
+        <div class="footer-tagline">智能选股 · 稳健投资</div>
+      </div>
+      <div class="footer-links">
+        <a href="#">关于我们</a>
+        <a href="#">使用条款</a>
+        <a href="#">隐私政策</a>
+        <a href="#">联系我们</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span class="footer-copyright">© 2026 养股池. 保留所有权利。</span>
+      <span class="footer-risk">投资有风险，入市需谨慎</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ===== API 数据层（服务端统一存储，支持多人访问） =====
+const API_BASE = '';
+
+async function apiGet(url) {
+  const res = await fetch(API_BASE + url);
+  if (!res.ok) throw new Error('数据加载失败');
+  return res.json();
+}
+
+async function loadPoolData() {
+  try { return await apiGet('/api/pool'); }
+  catch (e) { console.error(e); return {}; }
+}
+
+async function loadRankData() {
+  try { return await apiGet('/api/rank'); }
+  catch (e) { console.error(e); return {}; }
+}
+
+// 首次启动：请求服务端初始化种子数据
+(async function initSeed() {
+  try {
+    const pool = await loadPoolData();
+    if (Object.keys(pool).length > 0) return; // 已有数据，跳过
+    const res = await fetch('/api/seed', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: 'yangguchi2026' })
+    });
+    if (res.ok) {
+      // 种子数据已写入服务端，重新渲染
+      await renderPoolTable();
+      await renderRankTable();
+    }
+  } catch (e) { /* 无服务端时静默跳过 */ }
+})();
+
+// ===== 自动计算涨幅 =====
+function calcGain(entryPrice, highestPrice) {
+  if (!entryPrice || !highestPrice || entryPrice <= 0) return { text: '-', up: false };
+  const pct = ((highestPrice - entryPrice) / entryPrice) * 100;
+  return {
+    text: (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%',
+    up: pct >= 0
+  };
+}
+
+// ===== 日期格式化工具 =====
+function formatDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
+}
+
+// ===== 全局状态 =====
+let currentMode = 1;
+let currentPeriod = 'week';
+let currentDate = new Date(2026, 5, 27);
+
+// ===== 获取当前日期的股票池数据 =====
+async function getPoolDataForToday() {
+  const all = await loadPoolData();
+  return all[formatDate(currentDate)] || null;
+}
+
+// ===== 渲染股票池表格 =====
+async function renderPoolTable() {
+  const dateData = await getPoolDataForToday();
+  const stocks = (dateData && dateData[currentMode]) ? dateData[currentMode] : [];
+  const tbody = document.getElementById('poolTableBody');
+
+  if (stocks.length === 0) {
+    tbody.innerHTML = `
+      <div class="table-row" style="justify-content:center; align-items:center; padding:40px; color:#9CA3AF; font-size:14px;">
+        <div>
+          <div style="font-size:40px; margin-bottom:8px;">📭</div>
+          <div>该日期暂无股票池数据</div>
+          <div style="margin-top:4px; font-size:12px;">请前往 <a href="admin.html" style="color:#014DB2; text-decoration:underline;">管理后台</a> 录入数据</div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  tbody.innerHTML = stocks.map(stock => {
+    const gain = calcGain(stock.entryPrice, stock.highestPrice);
+    const ep = typeof stock.entryPrice === 'number' ? stock.entryPrice.toFixed(2) : stock.entryPrice;
+    const cp = typeof stock.currentPrice === 'number' ? stock.currentPrice.toFixed(2) : stock.currentPrice;
+    return `
+      <div class="table-row">
+        <div class="table-cell" style="width:200px"><span class="cell-name">${stock.name}</span></div>
+        <div class="table-cell" style="width:140px"><span class="cell-code">${stock.code}</span></div>
+        <div class="table-cell" style="width:180px"><span class="cell-time">${stock.entryTime}</span></div>
+        <div class="table-cell right" style="width:140px"><span class="cell-price">${ep}</span></div>
+        <div class="table-cell right" style="width:140px"><span class="cell-price">${cp}</span></div>
+        <div class="table-cell right" style="flex:1"><span class="cell-gain ${gain.up ? 'gain-up' : 'gain-down'}">${gain.text}</span></div>
+      </div>`;
+  }).join('');
+}
+
+// ===== 渲染排行表格 =====
+async function renderRankTable() {
+  const all = await loadRankData();
+  const data = all[currentPeriod] || [];
+  const tbody = document.getElementById('rankTableBody');
+
+  if (data.length === 0) {
+    tbody.innerHTML = `<div class="table-row" style="justify-content:center; align-items:center; padding:40px; color:#9CA3AF; font-size:14px;"><div>暂无排行数据</div></div>`;
+    return;
+  }
+
+  tbody.innerHTML = data.map(item => {
+    let rankClass = 'rank-normal';
+    if (item.rank === 1) rankClass = 'rank-gold';
+    else if (item.rank === 2) rankClass = 'rank-silver';
+    else if (item.rank === 3) rankClass = 'rank-bronze';
+    return `
+      <div class="table-row">
+        <div class="table-cell center" style="width:80px"><span class="rank-num ${rankClass}">${item.rank}</span></div>
+        <div class="table-cell" style="width:200px"><span class="cell-name">${item.name}</span></div>
+        <div class="table-cell" style="width:140px"><span class="cell-code">${item.code}</span></div>
+        <div class="table-cell right" style="width:160px"><span class="cell-gain ${item.gainUp ? 'gain-up' : 'gain-down'}">${item.gain}</span></div>
+        <div class="table-cell" style="width:140px"><span class="mode-tag ${item.modeType === 'dixi' ? 'mode-dixi' : 'mode-zhuizhang'}">${item.mode}</span></div>
+        <div class="table-cell" style="flex:1"><span class="cell-time">${item.entryTime}</span></div>
+      </div>`;
+  }).join('');
+}
+
+// ===== Tab 切换 =====
+async function switchTab(el) {
+  document.querySelectorAll('#tabBar .tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentMode = parseInt(el.dataset.mode);
+  await renderPoolTable();
+}
+
+// ===== 周期切换 =====
+async function switchPeriod(el) {
+  document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  currentPeriod = el.dataset.period;
+  await renderRankTable();
+}
+
+// ===== 日期导航（切换日期自动读取对应数据） =====
+async function changeDate(delta) {
+  currentDate.setDate(currentDate.getDate() + delta);
+  updateDateDisplay();
+  await renderPoolTable();
+}
+async function goToday() {
+  currentDate = new Date();
+  updateDateDisplay();
+  await renderPoolTable();
+}
+function updateDateDisplay() {
+  const dateStr = formatDate(currentDate);
+  const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  const wd = weekdays[currentDate.getDay()];
+  document.getElementById('poolDate').textContent = dateStr;
+  document.getElementById('headerDate').textContent = dateStr + ' ' + wd;
+}
+
+// ===== 等比缩放适配 =====
+function resize() {
+  const wrapper = document.getElementById('siteWrapper');
+  const scale = Math.min(window.innerWidth / 1440, 1);
+  wrapper.style.transform = 'scale(' + scale + ')';
+  wrapper.style.marginLeft = ((window.innerWidth - 1440 * scale) / 2) + 'px';
+}
+window.addEventListener('resize', resize);
+window.addEventListener('load', async () => {
+  await renderPoolTable();
+  await renderRankTable();
+  updateDateDisplay();
+  resize();
+});
+</script>
+</body>
+</html>
