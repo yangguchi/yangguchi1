@@ -1,3 +1,8 @@
 node_modules/
 .DS_Store
 *.log
+cloudflared.exe
+cloudflared2.exe
+start-yangguchi.bat
+start-yangguchi.vbs
+tunnel_*.txt
