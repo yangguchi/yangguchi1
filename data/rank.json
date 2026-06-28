@@ -5,7 +5,7 @@
     { "rank":3, "name":"比亚迪",   "code":"002594", "gain":"+18.72%", "gainUp":true,  "mode":"低吸模式二", "modeType":"dixi",      "entryTime":"2026-06-19" },
     { "rank":4, "name":"贵州茅台", "code":"600519", "gain":"+15.43%", "gainUp":true,  "mode":"低吸模式一", "modeType":"dixi",      "entryTime":"2026-06-20" },
     { "rank":5, "name":"招商银行", "code":"600036", "gain":"+12.18%", "gainUp":true,  "mode":"追涨模式二", "modeType":"zhuizhang", "entryTime":"2026-06-17" },
-    { "rank":6, "name":"海康威视", "code":"002415", "gain":"+10.65%", "gainUp":true,  "mode":"追涨模式三", "modeType":"zhuizhang", "entryTime":"2026-06-21" },
+    { "rank":6, "name":"海康威视", "code":"002415", "gain":"+10.65%", "gainUp":true,  "mode":"追涨模式二", "modeType":"zhuizhang", "entryTime":"2026-06-21" },
     { "rank":7, "name":"中国平安", "code":"601318", "gain":"+8.92%",  "gainUp":true,  "mode":"追涨模式一", "modeType":"zhuizhang", "entryTime":"2026-06-22" }
   ],
   "month": [
@@ -13,7 +13,7 @@
     { "rank":2, "name":"中际旭创", "code":"300308", "gain":"+28.90%", "gainUp":true,  "mode":"追涨模式二", "modeType":"zhuizhang", "entryTime":"2026-06-03" },
     { "rank":3, "name":"隆基绿能", "code":"601012", "gain":"+25.80%", "gainUp":true,  "mode":"低吸模式一", "modeType":"dixi",      "entryTime":"2026-06-05" },
     { "rank":4, "name":"宁德时代", "code":"300750", "gain":"+22.15%", "gainUp":true,  "mode":"追涨模式一", "modeType":"zhuizhang", "entryTime":"2026-06-08" },
-    { "rank":5, "name":"紫金矿业", "code":"601899", "gain":"+18.60%", "gainUp":true,  "mode":"追涨模式三", "modeType":"zhuizhang", "entryTime":"2026-06-02" },
+    { "rank":5, "name":"紫金矿业", "code":"601899", "gain":"+18.60%", "gainUp":true,  "mode":"追涨模式二", "modeType":"zhuizhang", "entryTime":"2026-06-02" },
     { "rank":6, "name":"金山办公", "code":"688111", "gain":"+15.40%", "gainUp":true,  "mode":"追涨模式二", "modeType":"zhuizhang", "entryTime":"2026-06-07" },
     { "rank":7, "name":"比亚迪",   "code":"002594", "gain":"+14.85%", "gainUp":true,  "mode":"低吸模式二", "modeType":"dixi",      "entryTime":"2026-06-10" }
   ],
@@ -23,7 +23,7 @@
     { "rank":3, "name":"隆基绿能", "code":"601012", "gain":"+42.15%", "gainUp":true,  "mode":"低吸模式一", "modeType":"dixi",      "entryTime":"2026-04-08" },
     { "rank":4, "name":"宁德时代", "code":"300750", "gain":"+35.80%", "gainUp":true,  "mode":"追涨模式一", "modeType":"zhuizhang", "entryTime":"2026-05-06" },
     { "rank":5, "name":"金山办公", "code":"688111", "gain":"+28.90%", "gainUp":true,  "mode":"追涨模式二", "modeType":"zhuizhang", "entryTime":"2026-05-12" },
-    { "rank":6, "name":"紫金矿业", "code":"601899", "gain":"+25.40%", "gainUp":true,  "mode":"追涨模式三", "modeType":"zhuizhang", "entryTime":"2026-04-22" },
+    { "rank":6, "name":"紫金矿业", "code":"601899", "gain":"+25.40%", "gainUp":true,  "mode":"追涨模式二", "modeType":"zhuizhang", "entryTime":"2026-04-22" },
     { "rank":7, "name":"比亚迪",   "code":"002594", "gain":"+22.60%", "gainUp":true,  "mode":"低吸模式二", "modeType":"dixi",      "entryTime":"2026-05-18" }
   ]
 }

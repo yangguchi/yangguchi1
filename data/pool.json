@@ -5,9 +5,7 @@
       { "name":"宁德时代", "code":"300750", "entryTime":"2026-06-21", "entryPrice":215.80,  "currentPrice":228.50,  "highestPrice":242.00 },
       { "name":"比亚迪",   "code":"002594", "entryTime":"2026-06-19", "entryPrice":245.60,  "currentPrice":258.30,  "highestPrice":268.00 },
       { "name":"中国平安", "code":"601318", "entryTime":"2026-06-22", "entryPrice":48.25,   "currentPrice":46.80,   "highestPrice":48.50 },
-      { "name":"隆基绿能", "code":"601012", "entryTime":"2026-06-20", "entryPrice":22.45,   "currentPrice":24.80,   "highestPrice":25.90 },
-      { "name":"招商银行", "code":"600036", "entryTime":"2026-06-23", "entryPrice":35.20,   "currentPrice":36.50,   "highestPrice":37.20 },
-      { "name":"海康威视", "code":"002415", "entryTime":"2026-06-21", "entryPrice":32.80,   "currentPrice":31.50,   "highestPrice":33.00 }
+      { "name":"隆基绿能", "code":"601012", "entryTime":"2026-06-20", "entryPrice":22.45,   "currentPrice":24.80,   "highestPrice":25.90 }
     ],
     "2": [
       { "name":"五粮液",   "code":"000858", "entryTime":"2026-06-19", "entryPrice":152.30,  "currentPrice":160.50,  "highestPrice":163.00 },
@@ -20,7 +18,8 @@
       { "name":"赛力斯",   "code":"601127", "entryTime":"2026-06-20", "entryPrice":88.60,   "currentPrice":105.20,  "highestPrice":107.00 },
       { "name":"中科曙光", "code":"603019", "entryTime":"2026-06-19", "entryPrice":52.30,   "currentPrice":59.80,   "highestPrice":60.50 },
       { "name":"浪潮信息", "code":"000977", "entryTime":"2026-06-22", "entryPrice":42.80,   "currentPrice":48.50,   "highestPrice":49.00 },
-      { "name":"科大讯飞", "code":"002230", "entryTime":"2026-06-21", "entryPrice":48.50,   "currentPrice":46.70,   "highestPrice":48.80 }
+      { "name":"科大讯飞", "code":"002230", "entryTime":"2026-06-21", "entryPrice":48.50,   "currentPrice":46.70,   "highestPrice":48.80 },
+      { "name":"紫光国微", "code":"002049", "entryTime":"2026-06-18", "entryPrice":78.30,   "currentPrice":85.60,   "highestPrice":88.00 }
     ],
     "4": [
       { "name":"中际旭创", "code":"300308", "entryTime":"2026-06-18", "entryPrice":128.50,  "currentPrice":145.80,  "highestPrice":150.00 },
@@ -28,13 +27,6 @@
       { "name":"寒武纪",   "code":"688256", "entryTime":"2026-06-19", "entryPrice":188.00,  "currentPrice":178.50,  "highestPrice":190.00 },
       { "name":"北方华创", "code":"002371", "entryTime":"2026-06-21", "entryPrice":356.00,  "currentPrice":382.50,  "highestPrice":388.00 },
       { "name":"天孚通信", "code":"300394", "entryTime":"2026-06-22", "entryPrice":96.50,   "currentPrice":103.20,  "highestPrice":105.00 }
-    ],
-    "5": [
-      { "name":"紫金矿业", "code":"601899", "entryTime":"2026-06-20", "entryPrice":12.35,   "currentPrice":13.20,   "highestPrice":13.50 },
-      { "name":"万华化学", "code":"600309", "entryTime":"2026-06-19", "entryPrice":88.50,   "currentPrice":92.30,   "highestPrice":93.00 },
-      { "name":"迈瑞医疗", "code":"300760", "entryTime":"2026-06-23", "entryPrice":288.00,  "currentPrice":275.50,  "highestPrice":289.00 },
-      { "name":"药明康德", "code":"603259", "entryTime":"2026-06-18", "entryPrice":65.80,   "currentPrice":70.20,   "highestPrice":72.50 },
-      { "name":"格力电器", "code":"000651", "entryTime":"2026-06-21", "entryPrice":36.50,   "currentPrice":38.90,   "highestPrice":39.20 }
     ]
   }
 }

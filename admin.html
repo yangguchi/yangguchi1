@@ -147,7 +147,6 @@ body {
         <button class="mode-tab" data-mode="2" onclick="switchModeTab(this)">低吸模式二</button>
         <button class="mode-tab" data-mode="3" onclick="switchModeTab(this)">追涨模式一</button>
         <button class="mode-tab" data-mode="4" onclick="switchModeTab(this)">追涨模式二</button>
-        <button class="mode-tab" data-mode="5" onclick="switchModeTab(this)">追涨模式三</button>
       </div>
 
       <table class="edit-table">
@@ -294,7 +293,7 @@ function calcGainText(entryPrice, highestPrice) {
 }
 
 function getModeName(modeId) {
-  const names = { 1: '低吸模式一', 2: '低吸模式二', 3: '追涨模式一', 4: '追涨模式二', 5: '追涨模式三' };
+  const names = { 1: '低吸模式一', 2: '低吸模式二', 3: '追涨模式一', 4: '追涨模式二' };
   return names[modeId] || ('模式' + modeId);
 }
 

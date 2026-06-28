@@ -54,8 +54,7 @@ app.get('/api/config', (req, res) => {
       { id: 1, name: '低吸模式一', type: 'dixi' },
       { id: 2, name: '低吸模式二', type: 'dixi' },
       { id: 3, name: '追涨模式一', type: 'zhuizhang' },
-      { id: 4, name: '追涨模式二', type: 'zhuizhang' },
-      { id: 5, name: '追涨模式三', type: 'zhuizhang' }
+      { id: 4, name: '追涨模式二', type: 'zhuizhang' }
     ]
   });
 });

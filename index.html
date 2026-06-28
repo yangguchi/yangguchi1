@@ -219,30 +219,153 @@ body {
   transition: background 0.2s;
 }
 .today-btn:hover { background: #013D8E; }
-/* ===== Tab Bar ===== */
-.tab-bar {
+
+/* ===== Mode Grid (2x2) ===== */
+.mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.mode-card {
+  border-radius: 8px;
+  background: #FFFFFF;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.mode-card-header {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: #F9FAFB;
+  border-bottom: 1px solid #EAEAEA;
+}
+.mode-card-title {
+  display: flex;
+  align-items: center;
   gap: 8px;
+}
+.mode-card-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0A1628;
+}
+.mode-type-badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.mode-type-badge.dixi { background: #EBF5FF; color: #014DB2; }
+.mode-type-badge.zhuizhang { background: #FEF3C7; color: #B45309; }
+.mode-card-count {
+  font-size: 12px;
+  color: #9CA3AF;
+}
+.mini-table-header {
+  display: flex;
+  height: 36px;
+  background: #FAFAFA;
+}
+.mini-header-cell {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #9CA3AF;
+}
+.mini-header-cell.right { justify-content: flex-end; }
+.mini-table-row {
+  display: flex;
+  height: 48px;
+  border-bottom: 1px solid #F3F4F6;
+  transition: background 0.15s;
+}
+.mini-table-row:hover { background: #FAFAFA; }
+.mini-table-row:last-child { border-bottom: none; }
+.mini-table-row.placeholder {
+  background: #FAFBFC;
+}
+.mini-table-row.placeholder:hover { background: #FAFBFC; }
+.mini-table-cell {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+.mini-table-cell.right { justify-content: flex-end; }
+.mini-cell-name { font-size: 14px; font-weight: 500; color: #0A1628; }
+.mini-cell-code { font-size: 13px; font-family: 'JetBrains Mono', 'Courier New', monospace; color: #6B7280; }
+.mini-cell-price { font-size: 14px; font-family: 'JetBrains Mono', 'Courier New', monospace; color: #0A1628; }
+.mini-cell-gain { font-size: 14px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-weight: 500; }
+.gain-up   { color: #EF4444; }
+.gain-down { color: #10B981; }
+.mini-cell-placeholder {
+  font-size: 13px;
+  color: #D1D5DB;
+}
+/* Empty state for no data on date */
+.pool-empty-state {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  background: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.pool-empty-icon {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+.pool-empty-text {
+  font-size: 14px;
+  color: #9CA3AF;
+}
+
+/* ===== Ranking Section ===== */
+.ranking-section {
+  width: 1440px;
+  padding: 0 48px 32px;
+}
+.rank-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 20px;
 }
-.tab {
-  padding: 10px 20px;
+.rank-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0A1628;
+}
+.period-bar {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #F3F4F6;
+}
+.period-btn {
+  padding: 6px 16px;
   border-radius: 6px;
-  border: 1px solid #EAEAEA;
-  background: #FFFFFF;
+  border: none;
+  background: transparent;
+  font-size: 13px;
   color: #6B7280;
-  font-size: 14px;
   cursor: pointer;
   transition: all 0.2s;
 }
-.tab.active {
+.period-btn.active {
   background: #014DB2;
-  border-color: #014DB2;
   color: #FFFFFF;
   font-weight: 500;
 }
-.tab:hover:not(.active) { background: #F9FAFB; }
-/* ===== Table Card ===== */
+.period-btn:hover:not(.active) { background: #E5E7EB; }
+
+/* ===== Ranking Table ===== */
 .table-card {
   border-radius: 8px;
   background: #EAEAEA;
@@ -284,10 +407,7 @@ body {
 .cell-name { font-size: 14px; font-weight: 500; color: #0A1628; }
 .cell-code { font-size: 13px; font-family: 'JetBrains Mono', 'Courier New', monospace; color: #6B7280; }
 .cell-time { font-size: 13px; color: #6B7280; }
-.cell-price { font-size: 14px; font-family: 'JetBrains Mono', 'Courier New', monospace; color: #0A1628; }
 .cell-gain { font-size: 14px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-weight: 500; }
-.gain-up   { color: #EF4444; }
-.gain-down { color: #10B981; }
 .rank-num { font-size: 16px; font-weight: 700; text-align: center; width: 80px; }
 .rank-gold   { color: #F59E0B; }
 .rank-silver { color: #9CA3AF; }
@@ -296,45 +416,7 @@ body {
 .mode-tag { font-size: 13px; font-weight: 400; }
 .mode-dixi   { color: #014DB2; }
 .mode-zhuizhang { color: #B45309; }
-/* ===== Ranking Section ===== */
-.ranking-section {
-  width: 1440px;
-  padding: 0 48px 32px;
-}
-.rank-title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-.rank-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: #0A1628;
-}
-.period-bar {
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 8px;
-  background: #F3F4F6;
-}
-.period-btn {
-  padding: 6px 16px;
-  border-radius: 6px;
-  border: none;
-  background: transparent;
-  font-size: 13px;
-  color: #6B7280;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.period-btn.active {
-  background: #014DB2;
-  color: #FFFFFF;
-  font-weight: 500;
-}
-.period-btn:hover:not(.active) { background: #E5E7EB; }
+
 /* ===== Footer ===== */
 .footer {
   width: 1440px;
@@ -440,7 +522,7 @@ body {
           </svg>
         </div>
         <div class="feature-title">多模型覆盖</div>
-        <div class="feature-desc">两种低吸模式与三种追涨模式，适配不同风险偏好与市场环境</div>
+        <div class="feature-desc">两种低吸模式与两种追涨模式，适配不同风险偏好与市场环境</div>
       </div>
       <div class="feature-card">
         <div class="feature-icon">
@@ -470,7 +552,7 @@ body {
     <div class="pool-title-row">
       <div class="pool-title-wrap">
         <div class="pool-title">股票池</div>
-        <div class="pool-subtitle">选择选股模式查看对应股票池数据</div>
+        <div class="pool-subtitle">四大选股模式同时展示，每日更新股票池数据</div>
       </div>
       <div class="date-navigator">
         <button class="nav-btn" onclick="changeDate(-1)" title="前一天">
@@ -495,25 +577,8 @@ body {
         <button class="today-btn" onclick="goToday()">今天</button>
       </div>
     </div>
-    <div class="tab-bar" id="tabBar">
-      <div class="tab active" data-mode="1" onclick="switchTab(this)">低吸模式一</div>
-      <div class="tab" data-mode="2" onclick="switchTab(this)">低吸模式二</div>
-      <div class="tab" data-mode="3" onclick="switchTab(this)">追涨模式一</div>
-      <div class="tab" data-mode="4" onclick="switchTab(this)">追涨模式二</div>
-      <div class="tab" data-mode="5" onclick="switchTab(this)">追涨模式三</div>
-    </div>
-    <div class="table-card">
-      <div class="table-header">
-        <div class="table-header-cell" style="width:200px">股票名称</div>
-        <div class="table-header-cell" style="width:140px">股票代码</div>
-        <div class="table-header-cell" style="width:180px">进入时间</div>
-        <div class="table-header-cell right" style="width:140px">进入价格</div>
-        <div class="table-header-cell right" style="width:140px">现价</div>
-        <div class="table-header-cell right" style="flex:1">进入后最高涨幅</div>
-      </div>
-      <div id="poolTableBody">
-        <!-- JS populated -->
-      </div>
+    <div class="mode-grid" id="modeGrid">
+      <!-- JS populated -->
     </div>
   </div>
 
@@ -566,6 +631,15 @@ body {
 </div>
 
 <script>
+// ===== 模式配置 =====
+const MODES = [
+  { id: 1, name: '低吸模式一', type: 'dixi', badge: '低吸' },
+  { id: 2, name: '低吸模式二', type: 'dixi', badge: '低吸' },
+  { id: 3, name: '追涨模式一', type: 'zhuizhang', badge: '追涨' },
+  { id: 4, name: '追涨模式二', type: 'zhuizhang', badge: '追涨' }
+];
+const MAX_STOCKS = 5;
+
 // ===== API 数据层（服务端统一存储，支持多人访问） =====
 const API_BASE = '';
 
@@ -584,24 +658,6 @@ async function loadRankData() {
   try { return await apiGet('/api/rank'); }
   catch (e) { console.error(e); return {}; }
 }
-
-// 首次启动：请求服务端初始化种子数据
-(async function initSeed() {
-  try {
-    const pool = await loadPoolData();
-    if (Object.keys(pool).length > 0) return; // 已有数据，跳过
-    const res = await fetch('/api/seed', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password: 'yangguchi2026' })
-    });
-    if (res.ok) {
-      // 种子数据已写入服务端，重新渲染
-      await renderPoolTable();
-      await renderRankTable();
-    }
-  } catch (e) { /* 无服务端时静默跳过 */ }
-})();
 
 // ===== 自动计算涨幅 =====
 function calcGain(entryPrice, highestPrice) {
@@ -622,46 +678,79 @@ function formatDate(d) {
 }
 
 // ===== 全局状态 =====
-let currentMode = 1;
 let currentPeriod = 'week';
 let currentDate = new Date(2026, 5, 27);
 
-// ===== 获取当前日期的股票池数据 =====
-async function getPoolDataForToday() {
-  const all = await loadPoolData();
-  return all[formatDate(currentDate)] || null;
-}
-
-// ===== 渲染股票池表格 =====
+// ===== 渲染股票池（4个模式同时展示） =====
 async function renderPoolTable() {
-  const dateData = await getPoolDataForToday();
-  const stocks = (dateData && dateData[currentMode]) ? dateData[currentMode] : [];
-  const tbody = document.getElementById('poolTableBody');
+  const all = await loadPoolData();
+  const dateKey = formatDate(currentDate);
+  const dateData = all[dateKey] || null;
+  const grid = document.getElementById('modeGrid');
 
-  if (stocks.length === 0) {
-    tbody.innerHTML = `
-      <div class="table-row" style="justify-content:center; align-items:center; padding:40px; color:#9CA3AF; font-size:14px;">
-        <div>
-          <div style="font-size:40px; margin-bottom:8px;">📭</div>
-          <div>该日期暂无股票池数据</div>
-          <div style="margin-top:4px; font-size:12px;">请前往 <a href="admin.html" style="color:#014DB2; text-decoration:underline;">管理后台</a> 录入数据</div>
-        </div>
+  // 如果该日期完全没有数据
+  if (!dateData || Object.keys(dateData).length === 0) {
+    grid.innerHTML = `
+      <div class="pool-empty-state">
+        <div class="pool-empty-icon">📭</div>
+        <div class="pool-empty-text">该日期暂无股票池数据</div>
       </div>`;
     return;
   }
 
-  tbody.innerHTML = stocks.map(stock => {
-    const gain = calcGain(stock.entryPrice, stock.highestPrice);
-    const ep = typeof stock.entryPrice === 'number' ? stock.entryPrice.toFixed(2) : stock.entryPrice;
-    const cp = typeof stock.currentPrice === 'number' ? stock.currentPrice.toFixed(2) : stock.currentPrice;
+  // 渲染4个模式卡片
+  grid.innerHTML = MODES.map(mode => {
+    const stocks = (dateData[mode.id]) ? dateData[mode.id] : [];
+    const filledCount = stocks.length;
+    const placeholderCount = MAX_STOCKS - filledCount;
+
+    // 构建表格行
+    let rowsHTML = '';
+
+    // 有数据的行
+    stocks.forEach(stock => {
+      const gain = calcGain(stock.entryPrice, stock.highestPrice);
+      const ep = typeof stock.entryPrice === 'number' ? stock.entryPrice.toFixed(2) : stock.entryPrice;
+      const cp = typeof stock.currentPrice === 'number' ? stock.currentPrice.toFixed(2) : stock.currentPrice;
+      rowsHTML += `
+        <div class="mini-table-row">
+          <div class="mini-table-cell" style="width:130px"><span class="mini-cell-name">${stock.name}</span></div>
+          <div class="mini-table-cell" style="width:90px"><span class="mini-cell-code">${stock.code}</span></div>
+          <div class="mini-table-cell right" style="width:90px"><span class="mini-cell-price">${ep}</span></div>
+          <div class="mini-table-cell right" style="width:80px"><span class="mini-cell-price">${cp}</span></div>
+          <div class="mini-table-cell right" style="flex:1"><span class="mini-cell-gain ${gain.up ? 'gain-up' : 'gain-down'}">${gain.text}</span></div>
+        </div>`;
+    });
+
+    // 空位占位行
+    for (let i = 0; i < placeholderCount; i++) {
+      rowsHTML += `
+        <div class="mini-table-row placeholder">
+          <div class="mini-table-cell" style="width:130px"><span class="mini-cell-placeholder">—</span></div>
+          <div class="mini-table-cell" style="width:90px"><span class="mini-cell-placeholder">—</span></div>
+          <div class="mini-table-cell right" style="width:90px"><span class="mini-cell-placeholder">—</span></div>
+          <div class="mini-table-cell right" style="width:80px"><span class="mini-cell-placeholder">—</span></div>
+          <div class="mini-table-cell right" style="flex:1"><span class="mini-cell-placeholder">—</span></div>
+        </div>`;
+    }
+
     return `
-      <div class="table-row">
-        <div class="table-cell" style="width:200px"><span class="cell-name">${stock.name}</span></div>
-        <div class="table-cell" style="width:140px"><span class="cell-code">${stock.code}</span></div>
-        <div class="table-cell" style="width:180px"><span class="cell-time">${stock.entryTime}</span></div>
-        <div class="table-cell right" style="width:140px"><span class="cell-price">${ep}</span></div>
-        <div class="table-cell right" style="width:140px"><span class="cell-price">${cp}</span></div>
-        <div class="table-cell right" style="flex:1"><span class="cell-gain ${gain.up ? 'gain-up' : 'gain-down'}">${gain.text}</span></div>
+      <div class="mode-card">
+        <div class="mode-card-header">
+          <div class="mode-card-title">
+            <span class="mode-card-name">${mode.name}</span>
+            <span class="mode-type-badge ${mode.type}">${mode.badge}</span>
+          </div>
+          <span class="mode-card-count">${filledCount}/${MAX_STOCKS}</span>
+        </div>
+        <div class="mini-table-header">
+          <div class="mini-header-cell" style="width:130px">股票名称</div>
+          <div class="mini-header-cell" style="width:90px">代码</div>
+          <div class="mini-header-cell right" style="width:90px">进入价</div>
+          <div class="mini-header-cell right" style="width:80px">现价</div>
+          <div class="mini-header-cell right" style="flex:1">最高涨幅</div>
+        </div>
+        ${rowsHTML}
       </div>`;
   }).join('');
 }
@@ -692,14 +781,6 @@ async function renderRankTable() {
         <div class="table-cell" style="flex:1"><span class="cell-time">${item.entryTime}</span></div>
       </div>`;
   }).join('');
-}
-
-// ===== Tab 切换 =====
-async function switchTab(el) {
-  document.querySelectorAll('#tabBar .tab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  currentMode = parseInt(el.dataset.mode);
-  await renderPoolTable();
 }
 
 // ===== 周期切换 =====
@@ -738,10 +819,10 @@ function resize() {
 }
 window.addEventListener('resize', resize);
 window.addEventListener('load', async () => {
-  await renderPoolTable();
-  await renderRankTable();
   updateDateDisplay();
   resize();
+  await renderPoolTable();
+  await renderRankTable();
 });
 </script>
 </body>
