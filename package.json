@@ -1,12 +1,14 @@
 {
   "name": "yangguchi",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "养股池 - 股票池选股网站",
-  "main": "server.js",
+  "main": "index.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "start:fc": "node -e \"require('./app').listen(3000)\""
   },
   "dependencies": {
-    "express": "^4.21.0"
+    "express": "^4.21.0",
+    "@vendia/serverless-express": "^4.12.0"
   }
 }
